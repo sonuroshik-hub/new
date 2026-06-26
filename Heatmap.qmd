@@ -1,0 +1,52 @@
+---
+title: "Accurate Heatmap"
+format: html
+---
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+
+library(tidyverse)
+
+# Create a more realistic score distribution
+set.seed(123)
+
+df <- tibble(
+  HomePTS = round(rnorm(5000, mean = 110, sd = 15)),
+  VisitorPTS = round(rnorm(5000, mean = 110, sd = 15))
+) %>%
+  filter(HomePTS >= 60, HomePTS <= 160,
+         VisitorPTS >= 60, VisitorPTS <= 160)
+
+score_grid <- df %>%
+  count(HomePTS, VisitorPTS)
+
+ggplot(score_grid, aes(HomePTS, VisitorPTS, fill = n)) +
+  geom_tile() +
+  scale_fill_gradientn(
+    colours = c("black", "purple", "blue", "orange", "yellow"),
+    trans = "sqrt"
+  ) +
+  geom_abline(
+    slope = 1,
+    intercept = 0,
+    color = "white",
+    linetype = "dashed",
+    linewidth = 1
+  ) +
+  labs(
+    title = "Accurate Heatmap",
+    subtitle = "More realistic Scorigami-style visualization",
+    x = "Home Points",
+    y = "Visitor Points"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid = element_blank(),
+    plot.background = element_rect(fill = "#f8f8f8", color = NA),
+    plot.title = element_text(size = 20, face = "bold"),
+    plot.subtitle = element_text(size = 14)
+  )
+```

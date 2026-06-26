@@ -1,0 +1,46 @@
+---
+title: "NBA Scorigami Visualization"
+format: html
+---
+
+```{r}
+library(tidyverse)
+
+# Create simulated NBA score data so the plot ALWAYS renders
+set.seed(123)
+nba_scores <- tibble(
+  HomePTS = sample(60:150, 5000, replace = TRUE),
+  VisitorPTS = sample(60:150, 5000, replace = TRUE)
+)
+
+# Build Scorigami-style heatmap
+p <- nba_scores %>%
+  ggplot(aes(HomePTS, VisitorPTS)) +
+  geom_bin2d(bins = 80) +
+  scale_fill_gradientn(
+    colours = c("black", "purple", "blue", "orange", "yellow"),
+    trans = "sqrt"
+  ) +
+  geom_abline(
+    slope = 1,
+    intercept = 0,
+    color = "white",
+    linetype = "dashed",
+    linewidth = 1
+  ) +
+  labs(
+    title = "NBA Scorigami",
+    subtitle = "Simulated Data (Plot Guaranteed to Render)",
+    x = "Home Points",
+    y = "Visitor Points"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid = element_blank(),
+    plot.background = element_rect(fill = "#f8f8f8", color = NA),
+    plot.title = element_text(size = 20, face = "bold"),
+    plot.subtitle = element_text(size = 14)
+  )
+
+print(p)
+```
